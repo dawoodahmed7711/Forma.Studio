@@ -1,6 +1,6 @@
 'use client'
 import { motion } from "framer-motion";
-import { fadeUp, stagger, viewport, Reveal, Eyebrow } from "@/app/components/Shared/page";
+import { fadeUp, stagger, viewport, Reveal, Eyebrow } from "@/app/components/share/page";
 
 const processSteps = [
   { step: "01", icon: "forum", title: "Consultation", text: "In-depth discovery of your architectural site, lifestyle priorities, timeline, and investment goals." },

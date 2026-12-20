@@ -1,7 +1,7 @@
 'use client'
 import { FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { fadeUp, stagger, viewport } from "@/app/components/Shared/page";
+import { fadeUp, stagger, viewport } from "@/app/components/share/page";
 
 export default function Cta() {
   return (

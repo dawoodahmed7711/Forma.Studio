@@ -1,6 +1,6 @@
 'use client'
 import { motion } from "framer-motion";
-import { handleImgError, ease, fadeUp, stagger, viewport, Reveal, Eyebrow } from "@/app/components/Shared/page";
+import { handleImgError, ease, fadeUp, stagger, viewport, Reveal, Eyebrow } from "@/app/components/share/page";
 
 // TEMPORARY static data. Replace with the response from your database/API.
 // Expected shape per item: { id, icon, title, description, image }

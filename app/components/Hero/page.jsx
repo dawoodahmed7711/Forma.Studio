@@ -1,6 +1,6 @@
 'use client'
 import { motion } from "framer-motion";
-import { fadeUp, stagger, viewport, handleImgError } from "@/app/components/Shared/page";
+import { fadeUp, stagger, viewport, handleImgError } from "@/app/components/share/page";
 import Link from "next/link";
 
 const heroImage = "https://unsplash.com/photos/pyJgggne0W4/download?force=true&w=2000";

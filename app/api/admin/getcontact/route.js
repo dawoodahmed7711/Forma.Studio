@@ -7,13 +7,14 @@ import Admin from "@/models/adminschema";
 import Contact from "@/models/contactschema";
 
 export async function GET(request) {
+
+  // Must be outside try-catch
+  await connection();
+
+  // Read cookie after connection()
+  const token = request.cookies.get("adminToken")?.value;
+
   try {
-    // Stop build-time prerendering
-    await connection();
-
-    // Read cookie at request time
-    const token = request.cookies.get("adminToken")?.value;
-
     if (!token) {
       return NextResponse.json(
         { message: "Unauthorized access" },

@@ -1,19 +1,14 @@
-
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
-import { cookies } from "next/headers";
 
 import { connectDB } from "@/lib/db";
 import Admin from "@/models/adminschema";
 import Contact from "@/models/contactschema";
 
-export async function GET() {
+export async function GET(request) {
   try {
-    await connectDB();
-
-    // Get admin token from cookie
-    const cookieStore = await cookies();
-    const token = cookieStore.get("adminToken")?.value;
+    // Cookie directly from incoming request
+    const token = request.cookies.get("adminToken")?.value;
 
     if (!token) {
       return NextResponse.json(
@@ -32,6 +27,8 @@ export async function GET() {
       );
     }
 
+    await connectDB();
+
     // Verify admin still exists and is active
     const admin = await Admin.findById(decoded.adminId);
 
@@ -42,7 +39,7 @@ export async function GET() {
       );
     }
 
-    // Fetch all contacts, latest first
+    // Fetch contacts
     const contacts = await Contact.find()
       .select("-__v")
       .sort({ createdAt: -1 })

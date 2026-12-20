@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { connection } from "next/server";
 import jwt from "jsonwebtoken";
 
 import { connectDB } from "@/lib/db";
@@ -7,7 +8,10 @@ import Contact from "@/models/contactschema";
 
 export async function GET(request) {
   try {
-    // Cookie directly from incoming request
+    // Stop build-time prerendering
+    await connection();
+
+    // Read cookie at request time
     const token = request.cookies.get("adminToken")?.value;
 
     if (!token) {
@@ -17,7 +21,6 @@ export async function GET(request) {
       );
     }
 
-    // Verify JWT
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     if (decoded.role !== "admin") {
@@ -29,7 +32,6 @@ export async function GET(request) {
 
     await connectDB();
 
-    // Verify admin still exists and is active
     const admin = await Admin.findById(decoded.adminId);
 
     if (!admin || !admin.isActive || admin.role !== "admin") {
@@ -39,7 +41,6 @@ export async function GET(request) {
       );
     }
 
-    // Fetch contacts
     const contacts = await Contact.find()
       .select("-__v")
       .sort({ createdAt: -1 })

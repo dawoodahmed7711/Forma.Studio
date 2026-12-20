@@ -1,6 +1,6 @@
 'use client'
 import { motion } from "framer-motion";
-import { fadeUp, stagger, viewport, Reveal, Eyebrow } from "@/app/components/share/page";
+import { fadeUp, stagger, viewport, Reveal, Eyebrow } from "@/app/components/share/animations";
 import { FaStar } from "react-icons/fa";
 
 const testimonials = [

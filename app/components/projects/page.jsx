@@ -1,7 +1,7 @@
 'use client'
 import { FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { handleImgError, ease, Reveal, Eyebrow } from "@/app/components/share/page";
+import { handleImgError, ease, Reveal, Eyebrow } from "@/app/components/share/animations";
 import Link from "next/link";
 
 // TEMPORARY static data. Replace with the response from your database/API.

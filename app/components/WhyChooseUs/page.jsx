@@ -1,6 +1,6 @@
 'use client'
 import { motion } from "framer-motion";
-import { fadeUp, stagger, viewport, Reveal, Eyebrow } from "@/app/components/share/page";
+import { fadeUp, stagger, viewport, Reveal, Eyebrow } from "@/app/components/share/animations";
 
 const standards = [
   { title: "Creative Design Approach", text: "Original spatial concepts tailored to the architecture of each site rather than repeatable formulas." },

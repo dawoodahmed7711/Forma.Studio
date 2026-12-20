@@ -1,7 +1,7 @@
 'use client'
 import { FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { handleImgError, ease, viewport, Reveal, Eyebrow } from "@/app/components/share/page";
+import { handleImgError, ease, viewport, Reveal, Eyebrow } from "@/app/components/share/animations";
 
 const interiorLayouts = {
   wide: { card: "md:col-span-6 aspect-[4/3]", pad: "p-gutter-xl", title: "text-headline-md" },

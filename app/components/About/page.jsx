@@ -1,6 +1,6 @@
 'use client'
 import { motion } from "framer-motion";
-import { ease, fadeUp, stagger, viewport, Eyebrow, handleImgError } from "@/app/components/share/page";
+import { ease, fadeUp, stagger, viewport, Eyebrow, handleImgError } from "@/app/components/share/animations";
 
 const aboutImage = "https://unsplash.com/photos/86cqJsOSq3k/download?force=true&w=1200";
 
